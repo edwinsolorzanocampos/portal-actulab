@@ -1,7 +1,6 @@
 ---
 import WhatsAppChat from './WhatsAppChat.astro';
-
-const baseUrl = import.meta.env.BASE_URL;
+import { WHATSAPP_URL } from '../config';
 
 const heroMessages = [
   { type: 'user', text: 'Acabo de vender 3 productos a Pedro por 15 mil colones.' },
@@ -29,13 +28,13 @@ const heroMessages = [
         Registra ventas, consulta inventario y administra tus clientes y créditos mediante una conversación. Nosotros nos encargamos de organizar la información de tu negocio.
       </p>
       <div class="hero-actions">
-        <a href={`${baseUrl}iniciar-sesion`} class="button-primary">Iniciar sesión</a>
-        <a href={`${baseUrl}solicitar-acceso`} class="button-secondary">Solicitar acceso</a>
+        <a href="https://actulapp-frontendclientsactulapp-nrsdsi-2f40d7-165-22-169-49.sslip.io/" class="button-primary">Iniciar sesión</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class="button-secondary">Solicitar acceso</a>
       </div>
     </div>
 
     <div class="hero-visual reveal">
-      <WhatsAppChat title="Actulab" status="Asistente de tu negocio" messages={heroMessages} />
+      <WhatsAppChat title="Actulapp" status="Asistente de tu negocio" messages={heroMessages} />
     </div>
   </div>
 </section>
@@ -183,6 +182,30 @@ const heroMessages = [
   .hero-visual {
     display: flex;
     justify-content: center;
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 3rem 0 4rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 10vw, 2.5rem);
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .button-primary,
+    .button-secondary {
+      width: 100%;
+    }
   }
 
   @media (min-width: 900px) {

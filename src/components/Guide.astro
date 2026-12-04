@@ -10,7 +10,7 @@ const steps = [
   {
     number: '02',
     title: 'Envía un mensaje por WhatsApp',
-    description: 'Cuéntale a Actulab, en tus propias palabras, lo que acaba de suceder. Sin formularios ni pasos extras.'
+    description: 'Cuéntale a Actulapp, en tus propias palabras, lo que acaba de suceder. Sin formularios ni pasos extras.'
   },
   {
     number: '03',
@@ -71,13 +71,13 @@ const examples = [
     <div class="examples-section reveal">
       <h3 class="examples-title">Ejemplos reales de conversaciones</h3>
       <p class="examples-subtitle">
-        Así es como cualquier persona puede usar Actulab desde el primer día.
+        Así es como cualquier persona puede usar Actulapp desde el primer día.
       </p>
       <div class="examples-grid">
         {examples.map((example, index) => (
           <div class="example-card reveal" style={`transition-delay: ${index * 0.1}s`}>
             <span class="example-label">{example.label}</span>
-            <WhatsAppChat title="Actulab" status="Asistente" messages={example.messages} />
+            <WhatsAppChat title="Actulapp" status="Asistente" messages={example.messages} />
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ const examples = [
 
   .steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 4rem;
   }
@@ -156,7 +156,7 @@ const examples = [
 
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     gap: 1.5rem;
   }
 
