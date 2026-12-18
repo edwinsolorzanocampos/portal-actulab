@@ -36,7 +36,7 @@ const features = [
     <div class="features-grid">
       {features.map((feature, index) => (
         <article class="feature-card reveal" style={`transition-delay: ${index * 0.1}s`}>
-          <div class="feature-icon" style={`background-color: ${feature.color}15; color: ${feature.color};`} set:html={feature.icon} />
+          <div class="feature-icon" style={`--feature-color: ${feature.color}; --feature-color-bg: ${feature.color}15;`} set:html={feature.icon} />
           <h3 class="feature-title">{feature.title}</h3>
           <p class="feature-description">{feature.description}</p>
         </article>
@@ -59,7 +59,7 @@ const features = [
   .feature-card {
     padding: 2rem;
     border-radius: var(--radius);
-    background: white;
+    background: var(--color-card);
     border: 1px solid var(--color-border);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
@@ -77,6 +77,15 @@ const features = [
     height: 3.5rem;
     border-radius: 1rem;
     margin-bottom: 1.25rem;
+    background-color: var(--feature-color-bg);
+    color: var(--feature-color);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .feature-icon {
+      background-color: color-mix(in srgb, var(--feature-color) 22%, transparent);
+      color: color-mix(in srgb, var(--feature-color) 60%, white);
+    }
   }
 
   .feature-title {
